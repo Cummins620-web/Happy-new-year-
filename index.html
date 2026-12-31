@@ -12,14 +12,11 @@
 
 :root {
   --bg: #f7f1fa;
-  --pink: #f4dfe9;
   --purple: #a58bb8;
   --ink: #51465d;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -27,21 +24,57 @@ body {
   font-family: 'DM Sans', sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at 10% 10%, #f5e4ed 0, transparent 32%),
-    radial-gradient(circle at 90% 80%, #e8e2f5 0, transparent 35%),
+    radial-gradient(circle at 10% 10%, #f5e4ed, transparent 32%),
+    radial-gradient(circle at 90% 80%, #e8e2f5, transparent 35%),
     var(--bg);
 }
 
-button {
-  font: inherit;
+button { font: inherit; }
+
+/* SPOTIFY PLAYER: FIXED AT TOP RIGHT */
+#spotifyPlayer {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  left: auto;
+  bottom: auto;
+  width: 150px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #eee3f1;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #8b719b18;
+  z-index: 999999;
+}
+
+#spotifyPlayer .music-label {
+  font-size: 9px;
+  text-align: center;
+  color: #907d9d;
+  padding: 3px 0 5px;
+}
+
+#spotifyPlayer iframe {
+  display: block;
+  width: 100%;
+  height: 80px;
+  border: 0;
+  border-radius: 8px;
+}
+
+@media(max-width:480px) {
+  #spotifyPlayer {
+    width: 135px;
+    top: 8px;
+    right: 8px;
+  }
 }
 
 /* HEADER */
-
 header {
   max-width: 650px;
   margin: auto;
-  padding: 22px 22px 0;
+  padding: 115px 22px 0;
 }
 
 .topline {
@@ -68,50 +101,7 @@ header {
   transition: width .4s;
 }
 
-/* MUSIC PLAYER - TOP RIGHT */
-
-.music-area {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  width: 185px;
-  padding: 6px;
-  background: rgba(255,255,255,.96);
-  border: 1px solid #eee3f1;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px #8b719b18;
-  z-index: 100;
-}
-
-.music-label {
-  font-size: 9px;
-  text-align: center;
-  color: #907d9d;
-  padding: 3px 0 5px;
-}
-
-.music-area iframe {
-  display: block;
-  width: 100%;
-  height: 80px;
-  border: 0;
-  border-radius: 8px;
-}
-
-@media(max-width:480px) {
-  .music-area {
-    top: 9px;
-    right: 9px;
-    width: 145px;
-  }
-
-  .music-label {
-    font-size: 8px;
-  }
-}
-
 /* MAIN */
-
 main {
   max-width: 650px;
   margin: auto;
@@ -123,23 +113,15 @@ main {
   animation: appear .45s ease;
 }
 
-.page.active {
-  display: block;
-}
+.page.active { display: block; }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .card {
-  background: rgba(255,253,253,.88);
+  background: rgba(255,253,253,.9);
   border: 1px solid #fff;
   border-radius: 25px;
   padding: 30px 24px;
@@ -155,20 +137,11 @@ main {
   font-weight: 700;
 }
 
-h1, h2 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 600;
-}
+h1, h2 { font-family: 'Playfair Display', serif; font-weight: 600; }
 
-h1 {
-  font-size: clamp(38px, 9vw, 55px);
-  margin: 16px 0 10px;
-}
+h1 { font-size: clamp(38px, 9vw, 55px); margin: 16px 0 10px; }
 
-h2 {
-  font-size: 31px;
-  margin: 13px 0;
-}
+h2 { font-size: 31px; margin: 13px 0; }
 
 p {
   line-height: 1.75;
@@ -176,17 +149,14 @@ p {
   color: #776b80;
 }
 
-.emoji {
-  font-size: 43px;
-  margin: 12px 0;
-}
+.emoji { font-size: 43px; margin: 12px 0; }
 
 .primary, .secondary, .choice {
   border: 0;
   border-radius: 30px;
   padding: 13px 22px;
   cursor: pointer;
-  transition: transform .2s, background .2s;
+  transition: transform .2s;
 }
 
 .primary {
@@ -196,16 +166,34 @@ p {
   margin-top: 18px;
 }
 
-.primary:hover, .secondary:hover, .choice:hover {
-  transform: translateY(-2px);
-}
-
 .secondary {
   background: #f1e9f5;
   color: #806b91;
   margin: 6px;
 }
 
+.primary:hover, .secondary:hover, .choice:hover {
+  transform: translateY(-2px);
+}
+
+/* NOTES */
+.note {
+  background: #f8eff5;
+  border-radius: 16px;
+  padding: 17px;
+  margin: 12px 0;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid #f1e5ed;
+}
+
+.note strong { color: #92799f; }
+
+.hidden-text { display: none; margin-top: 10px; }
+
+.note.open .hidden-text { display: block; }
+
+/* CHOICES */
 .choices {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -225,33 +213,7 @@ p {
   border-color: #b69bc8;
 }
 
-/* NOTES */
-
-.note {
-  background: #f8eff5;
-  border-radius: 16px;
-  padding: 17px;
-  margin: 12px 0;
-  text-align: left;
-  cursor: pointer;
-  border: 1px solid #f1e5ed;
-}
-
-.note strong {
-  color: #92799f;
-}
-
-.hidden-text {
-  display: none;
-  margin-top: 10px;
-}
-
-.note.open .hidden-text {
-  display: block;
-}
-
 /* QUIZ */
-
 .quiz-option {
   display: block;
   width: 100%;
@@ -264,9 +226,7 @@ p {
   cursor: pointer;
 }
 
-.quiz-option:hover {
-  background: #eee5f4;
-}
+.quiz-option:hover { background: #eee5f4; }
 
 .feedback {
   min-height: 26px;
@@ -276,7 +236,6 @@ p {
 }
 
 /* APPRECIATION */
-
 .appreciation {
   padding: 20px;
   background: #f8eff5;
@@ -292,12 +251,9 @@ p {
   margin-top: 9px;
 }
 
-.appreciation.open span {
-  display: block;
-}
+.appreciation.open span { display: block; }
 
 /* LETTER */
-
 .envelope {
   background: #f2e5ef;
   border-radius: 18px;
@@ -317,12 +273,9 @@ p {
   font-size: 14px;
 }
 
-.letter.open {
-  display: block;
-}
+.letter.open { display: block; }
 
-/* GIFTS */
-
+/* GIFT */
 .gift {
   font-size: 35px;
   padding: 15px;
@@ -340,7 +293,6 @@ p {
 }
 
 /* NAVIGATION */
-
 .navigation {
   display: flex;
   justify-content: space-between;
@@ -364,7 +316,6 @@ footer {
 }
 
 /* DECORATIONS */
-
 .sparkle {
   position: fixed;
   pointer-events: none;
@@ -374,12 +325,8 @@ footer {
 }
 
 @keyframes float {
-  0%,100% {
-    transform: translateY(0) rotate(0);
-  }
-  50% {
-    transform: translateY(-25px) rotate(15deg);
-  }
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-25px) rotate(15deg); }
 }
 
 #finale {
@@ -388,34 +335,22 @@ footer {
 }
 
 @keyframes pulse {
-  to {
-    transform: scale(1.08);
-  }
+  to { transform: scale(1.08); }
 }
 
 @media(max-width:450px) {
-  main {
-    padding: 22px 14px 35px;
-  }
-
-  .card {
-    padding: 25px 18px;
-  }
-
-  .choices {
-    grid-template-columns: 1fr;
-  }
+  main { padding: 22px 14px 35px; }
+  .card { padding: 25px 18px; }
+  .choices { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- TOP RIGHT MUSIC PLAYER -->
-
-<div class="music-area">
+<!-- MUSIC PLAYER IS OUTSIDE ALL PAGE SECTIONS -->
+<div id="spotifyPlayer">
   <div class="music-label">♫ New Year's soundtrack</div>
-
   <iframe
     src="https://open.spotify.com/embed/track/7F5oktn5YOsR9eR5YsFtqb?utm_source=generator&theme=0"
     title="Taylor Swift - New Year's Day"
@@ -433,7 +368,6 @@ footer {
     <span>A LITTLE SURPRISE ♡</span>
     <span id="pageCount">01 / 08</span>
   </div>
-
   <div class="progress">
     <div id="progressBar"></div>
   </div>
@@ -441,33 +375,20 @@ footer {
 
 <main>
 
-<!-- PAGE 1: WELCOME -->
-
 <section class="page active" id="page1">
   <div class="card">
-
     <div class="eyebrow">A tiny new year surprise</div>
-
     <div class="emoji">🌷</div>
-
     <h1>Anushka</h1>
-
     <p>Some little things deserve their own little moment.</p>
     <p>And this one is just for you.</p>
-
     <div style="margin:22px 0;background:#f8f1f7;padding:15px;border-radius:15px">
       <div class="eyebrow">A new chapter begins in</div>
       <h2 id="countdown">A little moment...</h2>
     </div>
-
-    <button class="primary" onclick="goTo(2)">
-      Let's begin ✨
-    </button>
-
+    <button class="primary" onclick="goTo(2)">Let's begin ✨</button>
   </div>
 </section>
-
-<!-- PAGE 2: NOTES -->
 
 <section class="page" id="page2">
   <div class="card">
@@ -477,31 +398,20 @@ footer {
 
     <div class="note" onclick="this.classList.toggle('open')">
       <strong>01 — A little reminder ♡</strong>
-      <div class="hidden-text">
-        You don't have to have everything figured out.
-        You're allowed to learn, grow and take your time.
-      </div>
+      <div class="hidden-text">You don't have to have everything figured out. You're allowed to learn, grow and take your time.</div>
     </div>
 
     <div class="note" onclick="this.classList.toggle('open')">
       <strong>02 — A little wish ✨</strong>
-      <div class="hidden-text">
-        May this year bring you lovely surprises,
-        peaceful days and reasons to be proud of yourself.
-      </div>
+      <div class="hidden-text">May this year bring you lovely surprises, peaceful days and reasons to be proud of yourself.</div>
     </div>
 
     <div class="note" onclick="this.classList.toggle('open')">
       <strong>03 — A little secret 🌷</strong>
-      <div class="hidden-text">
-        Someone put quite a bit of thought into making
-        this little corner of the internet for you.
-      </div>
+      <div class="hidden-text">Someone put quite a bit of thought into making this little corner of the internet for you.</div>
     </div>
   </div>
 </section>
-
-<!-- PAGE 3: WISH -->
 
 <section class="page" id="page3">
   <div class="card">
@@ -511,30 +421,15 @@ footer {
     <p>What would you like this year to bring?</p>
 
     <div class="choices">
-      <button class="choice" onclick="pickWish(this,'Adventure and new memories 🌍')">
-        🌍 Adventure
-      </button>
-
-      <button class="choice" onclick="pickWish(this,'Peace and happiness ☁️')">
-        ☁️ Peace
-      </button>
-
-      <button class="choice" onclick="pickWish(this,'Success and achievements 🌟')">
-        🌟 Success
-      </button>
-
-      <button class="choice" onclick="pickWish(this,'A little bit of everything 💗')">
-        💗 Everything!
-      </button>
+      <button class="choice" onclick="pickWish(this,'Adventure and new memories 🌍')">🌍 Adventure</button>
+      <button class="choice" onclick="pickWish(this,'Peace and happiness ☁️')">☁️ Peace</button>
+      <button class="choice" onclick="pickWish(this,'Success and achievements 🌟')">🌟 Success</button>
+      <button class="choice" onclick="pickWish(this,'A little bit of everything 💗')">💗 Everything!</button>
     </div>
 
-    <p id="wishResult" class="feedback">
-      Your wish is waiting...
-    </p>
+    <p id="wishResult" class="feedback">Your wish is waiting...</p>
   </div>
 </section>
-
-<!-- PAGE 4: DENTISTRY QUIZ -->
 
 <section class="page" id="page4">
   <div class="card">
@@ -543,33 +438,16 @@ footer {
     <h2>Dental mini quiz</h2>
     <p>Let's see how much you know!</p>
 
-    <h3 style="font-size:15px">
-      Which part of a tooth is the hard outer layer?
-    </h3>
+    <h3 style="font-size:15px">Which part of a tooth is the hard outer layer?</h3>
 
-    <button class="quiz-option" onclick="answerQuiz(false)">
-      Dentin
-    </button>
+    <button class="quiz-option" onclick="answerQuiz(false)">Dentin</button>
+    <button class="quiz-option" onclick="answerQuiz(true)">Enamel</button>
+    <button class="quiz-option" onclick="answerQuiz(false)">Pulp</button>
 
-    <button class="quiz-option" onclick="answerQuiz(true)">
-      Enamel
-    </button>
-
-    <button class="quiz-option" onclick="answerQuiz(false)">
-      Pulp
-    </button>
-
-    <p class="feedback" id="quizFeedback">
-      Choose your answer 👆
-    </p>
-
-    <button class="secondary" onclick="resetQuiz()">
-      Try again
-    </button>
+    <p class="feedback" id="quizFeedback">Choose your answer 👆</p>
+    <button class="secondary" onclick="resetQuiz()">Try again</button>
   </div>
 </section>
-
-<!-- PAGE 5: APPRECIATION -->
 
 <section class="page" id="page5">
   <div class="card">
@@ -579,31 +457,20 @@ footer {
 
     <div class="appreciation" onclick="this.classList.toggle('open')">
       🌸 Your determination
-      <span>
-        The effort you put into learning and growing
-        deserves to be celebrated.
-      </span>
+      <span>The effort you put into learning and growing deserves to be celebrated.</span>
     </div>
 
     <div class="appreciation" onclick="this.classList.toggle('open')">
       ☁️ Your individuality
-      <span>
-        Never feel like you need to be a copy of anyone else.
-        Your own way of being is enough.
-      </span>
+      <span>Never feel like you need to be a copy of anyone else. Your own way of being is enough.</span>
     </div>
 
     <div class="appreciation" onclick="this.classList.toggle('open')">
       ✨ Your possibilities
-      <span>
-        There are so many lovely things ahead.
-        Give yourself the chance to discover them.
-      </span>
+      <span>There are so many lovely things ahead. Give yourself the chance to discover them.</span>
     </div>
   </div>
 </section>
-
-<!-- PAGE 6: LETTER -->
 
 <section class="page" id="page6">
   <div class="card">
@@ -611,42 +478,20 @@ footer {
     <h2>A little letter 💌</h2>
     <p>There's an envelope waiting for you.</p>
 
-    <div class="envelope"
-      onclick="document.getElementById('letter').classList.toggle('open')">
+    <div class="envelope" onclick="document.getElementById('letter').classList.toggle('open')">
       💌
-      <p style="font-size:12px;margin:8px 0 0">
-        Tap to open
-      </p>
+      <p style="font-size:12px;margin:8px 0 0">Tap to open</p>
     </div>
 
     <div class="letter" id="letter">
-      <h3 style="font-family:'Playfair Display',serif">
-        Dear Anushka,
-      </h3>
-
-      <p>
-        Before the year gets busy with new plans, deadlines
-        and little surprises, here's a reminder to be kind to yourself.
-      </p>
-
-      <p>
-        I hope 2027 gives you beautiful opportunities,
-        good people, unexpected happiness and plenty of moments
-        that make you say, "I'm really glad that happened."
-      </p>
-
-      <p>
-        Keep learning, keep being curious, and don't forget
-        to enjoy the journey while you're working towards
-        everything you dream of.
-      </p>
-
+      <h3 style="font-family:'Playfair Display',serif">Dear Anushka,</h3>
+      <p>Before the year gets busy with new plans, deadlines and little surprises, here's a reminder to be kind to yourself.</p>
+      <p>I hope 2027 gives you beautiful opportunities, good people, unexpected happiness and plenty of moments that make you say, "I'm really glad that happened."</p>
+      <p>Keep learning, keep being curious, and don't forget to enjoy the journey while you're working towards everything you dream of.</p>
       <p>Here's to a lovely new chapter. ♡</p>
     </div>
   </div>
 </section>
-
-<!-- PAGE 7: GIFT -->
 
 <section class="page" id="page7">
   <div class="card">
@@ -660,56 +505,31 @@ footer {
       <button class="gift" onclick="revealGift(2)">🧸</button>
     </div>
 
-    <div id="giftResult" class="gift-result">
-      Your surprise is hiding inside...
-    </div>
+    <div id="giftResult" class="gift-result">Your surprise is hiding inside...</div>
   </div>
 </section>
-
-<!-- PAGE 8: FINALE -->
 
 <section class="page" id="page8">
   <div class="card">
     <div class="eyebrow">And now, the moment</div>
-
     <div id="finale">🎆</div>
-
     <h1>Happy New Year!</h1>
     <h2 style="color:#a48ab6">Anushka ♡</h2>
-
-    <p>
-      May 2027 be gentle when you need it to be,
-      exciting when you want it to be,
-      and full of little moments worth remembering.
-    </p>
-
-    <p>
-      Here's to fresh beginnings and lovely surprises. ✨
-    </p>
-
-    <button class="primary" onclick="celebrate()">
-      One more celebration 🎉
-    </button>
-
+    <p>May 2027 be gentle when you need it to be, exciting when you want it to be, and full of little moments worth remembering.</p>
+    <p>Here's to fresh beginnings and lovely surprises. ✨</p>
+    <button class="primary" onclick="celebrate()">One more celebration 🎉</button>
     <p id="celebrationMessage"></p>
   </div>
 </section>
 
 <div class="navigation">
-  <button class="nav-btn" id="backBtn" onclick="previousPage()">
-    ← Back
-  </button>
-
-  <button class="nav-btn" id="nextBtn" onclick="nextPage()">
-    Next →
-  </button>
+  <button class="nav-btn" id="backBtn" onclick="previousPage()">← Back</button>
+  <button class="nav-btn" id="nextBtn" onclick="nextPage()">Next →</button>
 </div>
 
 </main>
 
-<footer>
-  Made with a little thought and lots of good wishes ♡
-</footer>
+<footer>Made with a little thought and lots of good wishes ♡</footer>
 
 <script>
 let currentPage = 1;
@@ -741,17 +561,9 @@ function showPage(number) {
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function goTo(number) {
-  showPage(number);
-}
-
-function nextPage() {
-  showPage(currentPage + 1);
-}
-
-function previousPage() {
-  showPage(currentPage - 1);
-}
+function goTo(number) { showPage(number); }
+function nextPage() { showPage(currentPage + 1); }
+function previousPage() { showPage(currentPage - 1); }
 
 function pickWish(button, wish) {
   document.querySelectorAll('#page3 .choice').forEach(item => {
@@ -759,21 +571,15 @@ function pickWish(button, wish) {
   });
 
   button.classList.add('selected');
-
   document.getElementById('wishResult').textContent =
     'Your 2027 wish: ' + wish;
 }
 
 function answerQuiz(correct) {
-  const feedback = document.getElementById('quizFeedback');
-
-  if (correct) {
-    feedback.textContent =
-      'Correct! Enamel is the hard outer layer. 🦷';
-  } else {
-    feedback.textContent =
-      'Not quite! Have another guess. 💗';
-  }
+  document.getElementById('quizFeedback').textContent =
+    correct
+      ? 'Correct! Enamel is the hard outer layer. 🦷'
+      : 'Not quite! Have another guess. 💗';
 }
 
 function resetQuiz() {
@@ -791,27 +597,20 @@ let giftPicked = false;
 
 function revealGift(index) {
   if (giftPicked) return;
-
-  document.getElementById('giftResult').textContent =
-    gifts[index];
-
+  document.getElementById('giftResult').textContent = gifts[index];
   giftPicked = true;
 }
 
 function celebrate() {
   document.getElementById('celebrationMessage').textContent =
     '🎉 ✨ 🎊 May your year sparkle!';
-
   document.getElementById('finale').textContent = '🎇🎆✨';
 }
 
 function updateCountdown() {
   const now = new Date();
-
   const target = new Date('2027-01-01T00:00:00+05:30');
-
   const difference = target - now;
-
   const display = document.getElementById('countdown');
 
   if (difference <= 0) {
@@ -820,18 +619,9 @@ function updateCountdown() {
   }
 
   const days = Math.floor(difference / 86400000);
-
-  const hours = Math.floor(
-    (difference % 86400000) / 3600000
-  );
-
-  const minutes = Math.floor(
-    (difference % 3600000) / 60000
-  );
-
-  const seconds = Math.floor(
-    (difference % 60000) / 1000
-  );
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
 
   display.textContent =
     `${days}d ${hours}h ${minutes}m ${seconds}s`;
@@ -839,7 +629,6 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
-
 showPage(1);
 </script>
 
