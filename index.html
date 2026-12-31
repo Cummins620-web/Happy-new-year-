@@ -16,7 +16,9 @@
   --ink: #51465d;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -29,52 +31,46 @@ body {
     var(--bg);
 }
 
-button { font: inherit; }
+button {
+  font: inherit;
+}
 
-/* SPOTIFY PLAYER: FIXED AT TOP RIGHT */
+/* CENTRED SPOTIFY PLAYER */
+
 #spotifyPlayer {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  left: auto;
-  bottom: auto;
-  width: 150px;
-  padding: 6px;
+  position: relative;
+  display: block;
+  width: min(340px, calc(100% - 30px));
+  margin: 20px auto 5px;
+  padding: 10px;
   background: #fff;
   border: 1px solid #eee3f1;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px #8b719b18;
-  z-index: 999999;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px #8b719b18;
+  text-align: center;
+  z-index: 10;
 }
 
 #spotifyPlayer .music-label {
-  font-size: 9px;
-  text-align: center;
+  font-size: 11px;
   color: #907d9d;
-  padding: 3px 0 5px;
+  padding: 5px 0 10px;
 }
 
 #spotifyPlayer iframe {
   display: block;
   width: 100%;
-  height: 80px;
-  border: 0;
-  border-radius: 8px;
-}
-
-@media(max-width:480px) {
-  #spotifyPlayer {
-    width: 135px;
-    top: 8px;
-    right: 8px;
-  }
+  height: 152px;
+  border: none;
+  border-radius: 10px;
 }
 
 /* HEADER */
+
 header {
   max-width: 650px;
   margin: auto;
-  padding: 115px 22px 0;
+  padding: 20px 22px 0;
 }
 
 .topline {
@@ -102,6 +98,7 @@ header {
 }
 
 /* MAIN */
+
 main {
   max-width: 650px;
   margin: auto;
@@ -113,11 +110,19 @@ main {
   animation: appear .45s ease;
 }
 
-.page.active { display: block; }
+.page.active {
+  display: block;
+}
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .card {
@@ -137,11 +142,20 @@ main {
   font-weight: 700;
 }
 
-h1, h2 { font-family: 'Playfair Display', serif; font-weight: 600; }
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
 
-h1 { font-size: clamp(38px, 9vw, 55px); margin: 16px 0 10px; }
+h1 {
+  font-size: clamp(38px, 9vw, 55px);
+  margin: 16px 0 10px;
+}
 
-h2 { font-size: 31px; margin: 13px 0; }
+h2 {
+  font-size: 31px;
+  margin: 13px 0;
+}
 
 p {
   line-height: 1.75;
@@ -149,7 +163,10 @@ p {
   color: #776b80;
 }
 
-.emoji { font-size: 43px; margin: 12px 0; }
+.emoji {
+  font-size: 43px;
+  margin: 12px 0;
+}
 
 .primary, .secondary, .choice {
   border: 0;
@@ -177,6 +194,7 @@ p {
 }
 
 /* NOTES */
+
 .note {
   background: #f8eff5;
   border-radius: 16px;
@@ -187,13 +205,21 @@ p {
   border: 1px solid #f1e5ed;
 }
 
-.note strong { color: #92799f; }
+.note strong {
+  color: #92799f;
+}
 
-.hidden-text { display: none; margin-top: 10px; }
+.hidden-text {
+  display: none;
+  margin-top: 10px;
+}
 
-.note.open .hidden-text { display: block; }
+.note.open .hidden-text {
+  display: block;
+}
 
 /* CHOICES */
+
 .choices {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -214,6 +240,7 @@ p {
 }
 
 /* QUIZ */
+
 .quiz-option {
   display: block;
   width: 100%;
@@ -226,7 +253,9 @@ p {
   cursor: pointer;
 }
 
-.quiz-option:hover { background: #eee5f4; }
+.quiz-option:hover {
+  background: #eee5f4;
+}
 
 .feedback {
   min-height: 26px;
@@ -236,6 +265,7 @@ p {
 }
 
 /* APPRECIATION */
+
 .appreciation {
   padding: 20px;
   background: #f8eff5;
@@ -251,9 +281,12 @@ p {
   margin-top: 9px;
 }
 
-.appreciation.open span { display: block; }
+.appreciation.open span {
+  display: block;
+}
 
 /* LETTER */
+
 .envelope {
   background: #f2e5ef;
   border-radius: 18px;
@@ -273,9 +306,12 @@ p {
   font-size: 14px;
 }
 
-.letter.open { display: block; }
+.letter.open {
+  display: block;
+}
 
 /* GIFT */
+
 .gift {
   font-size: 35px;
   padding: 15px;
@@ -293,6 +329,7 @@ p {
 }
 
 /* NAVIGATION */
+
 .navigation {
   display: flex;
   justify-content: space-between;
@@ -316,6 +353,7 @@ footer {
 }
 
 /* DECORATIONS */
+
 .sparkle {
   position: fixed;
   pointer-events: none;
@@ -325,8 +363,12 @@ footer {
 }
 
 @keyframes float {
-  0%,100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-25px) rotate(15deg); }
+  0%,100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-25px) rotate(15deg);
+  }
 }
 
 #finale {
@@ -335,27 +377,39 @@ footer {
 }
 
 @keyframes pulse {
-  to { transform: scale(1.08); }
+  to {
+    transform: scale(1.08);
+  }
 }
 
 @media(max-width:450px) {
-  main { padding: 22px 14px 35px; }
-  .card { padding: 25px 18px; }
-  .choices { grid-template-columns: 1fr; }
+  main {
+    padding: 22px 14px 35px;
+  }
+
+  .card {
+    padding: 25px 18px;
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- MUSIC PLAYER IS OUTSIDE ALL PAGE SECTIONS -->
+<!-- SPOTIFY PLAYER - CENTRED ABOVE WEBSITE -->
+
 <div id="spotifyPlayer">
-  <div class="music-label">♫ New Year's soundtrack</div>
+  <div class="music-label">♡ A little New Year's soundtrack ♡</div>
+
   <iframe
     src="https://open.spotify.com/embed/track/7F5oktn5YOsR9eR5YsFtqb?utm_source=generator&theme=0"
     title="Taylor Swift - New Year's Day"
     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    loading="lazy">
+    loading="eager">
   </iframe>
 </div>
 
@@ -368,12 +422,15 @@ footer {
     <span>A LITTLE SURPRISE ♡</span>
     <span id="pageCount">01 / 08</span>
   </div>
+
   <div class="progress">
     <div id="progressBar"></div>
   </div>
 </header>
 
 <main>
+
+<!-- PAGE 1 -->
 
 <section class="page active" id="page1">
   <div class="card">
@@ -382,13 +439,17 @@ footer {
     <h1>Anushka</h1>
     <p>Some little things deserve their own little moment.</p>
     <p>And this one is just for you.</p>
+
     <div style="margin:22px 0;background:#f8f1f7;padding:15px;border-radius:15px">
       <div class="eyebrow">A new chapter begins in</div>
       <h2 id="countdown">A little moment...</h2>
     </div>
+
     <button class="primary" onclick="goTo(2)">Let's begin ✨</button>
   </div>
 </section>
+
+<!-- PAGE 2 -->
 
 <section class="page" id="page2">
   <div class="card">
@@ -398,20 +459,31 @@ footer {
 
     <div class="note" onclick="this.classList.toggle('open')">
       <strong>01 — A little reminder ♡</strong>
-      <div class="hidden-text">You don't have to have everything figured out. You're allowed to learn, grow and take your time.</div>
+      <div class="hidden-text">
+        You don't have to have everything figured out.
+        You're allowed to learn, grow and take your time.
+      </div>
     </div>
 
     <div class="note" onclick="this.classList.toggle('open')">
       <strong>02 — A little wish ✨</strong>
-      <div class="hidden-text">May this year bring you lovely surprises, peaceful days and reasons to be proud of yourself.</div>
+      <div class="hidden-text">
+        May this year bring you lovely surprises,
+        peaceful days and reasons to be proud of yourself.
+      </div>
     </div>
 
     <div class="note" onclick="this.classList.toggle('open')">
       <strong>03 — A little secret 🌷</strong>
-      <div class="hidden-text">Someone put quite a bit of thought into making this little corner of the internet for you.</div>
+      <div class="hidden-text">
+        Someone put quite a bit of thought into making
+        this little corner of the internet for you.
+      </div>
     </div>
   </div>
 </section>
+
+<!-- PAGE 3 -->
 
 <section class="page" id="page3">
   <div class="card">
@@ -431,6 +503,8 @@ footer {
   </div>
 </section>
 
+<!-- PAGE 4 -->
+
 <section class="page" id="page4">
   <div class="card">
     <div class="eyebrow">A tiny dentistry break</div>
@@ -438,7 +512,9 @@ footer {
     <h2>Dental mini quiz</h2>
     <p>Let's see how much you know!</p>
 
-    <h3 style="font-size:15px">Which part of a tooth is the hard outer layer?</h3>
+    <h3 style="font-size:15px">
+      Which part of a tooth is the hard outer layer?
+    </h3>
 
     <button class="quiz-option" onclick="answerQuiz(false)">Dentin</button>
     <button class="quiz-option" onclick="answerQuiz(true)">Enamel</button>
@@ -448,6 +524,8 @@ footer {
     <button class="secondary" onclick="resetQuiz()">Try again</button>
   </div>
 </section>
+
+<!-- PAGE 5 -->
 
 <section class="page" id="page5">
   <div class="card">
@@ -472,6 +550,8 @@ footer {
   </div>
 </section>
 
+<!-- PAGE 6 -->
+
 <section class="page" id="page6">
   <div class="card">
     <div class="eyebrow">Something written just for this moment</div>
@@ -485,13 +565,30 @@ footer {
 
     <div class="letter" id="letter">
       <h3 style="font-family:'Playfair Display',serif">Dear Anushka,</h3>
-      <p>Before the year gets busy with new plans, deadlines and little surprises, here's a reminder to be kind to yourself.</p>
-      <p>I hope 2027 gives you beautiful opportunities, good people, unexpected happiness and plenty of moments that make you say, "I'm really glad that happened."</p>
-      <p>Keep learning, keep being curious, and don't forget to enjoy the journey while you're working towards everything you dream of.</p>
+
+      <p>
+        Before the year gets busy with new plans, deadlines
+        and little surprises, here's a reminder to be kind to yourself.
+      </p>
+
+      <p>
+        I hope 2027 gives you beautiful opportunities,
+        good people, unexpected happiness and plenty of moments
+        that make you say, "I'm really glad that happened."
+      </p>
+
+      <p>
+        Keep learning, keep being curious, and don't forget
+        to enjoy the journey while you're working towards
+        everything you dream of.
+      </p>
+
       <p>Here's to a lovely new chapter. ♡</p>
     </div>
   </div>
 </section>
+
+<!-- PAGE 7 -->
 
 <section class="page" id="page7">
   <div class="card">
@@ -505,9 +602,13 @@ footer {
       <button class="gift" onclick="revealGift(2)">🧸</button>
     </div>
 
-    <div id="giftResult" class="gift-result">Your surprise is hiding inside...</div>
+    <div id="giftResult" class="gift-result">
+      Your surprise is hiding inside...
+    </div>
   </div>
 </section>
+
+<!-- PAGE 8 -->
 
 <section class="page" id="page8">
   <div class="card">
@@ -515,9 +616,19 @@ footer {
     <div id="finale">🎆</div>
     <h1>Happy New Year!</h1>
     <h2 style="color:#a48ab6">Anushka ♡</h2>
-    <p>May 2027 be gentle when you need it to be, exciting when you want it to be, and full of little moments worth remembering.</p>
+
+    <p>
+      May 2027 be gentle when you need it to be,
+      exciting when you want it to be,
+      and full of little moments worth remembering.
+    </p>
+
     <p>Here's to fresh beginnings and lovely surprises. ✨</p>
-    <button class="primary" onclick="celebrate()">One more celebration 🎉</button>
+
+    <button class="primary" onclick="celebrate()">
+      One more celebration 🎉
+    </button>
+
     <p id="celebrationMessage"></p>
   </div>
 </section>
@@ -529,7 +640,9 @@ footer {
 
 </main>
 
-<footer>Made with a little thought and lots of good wishes ♡</footer>
+<footer>
+  Made with a little thought and lots of good wishes ♡
+</footer>
 
 <script>
 let currentPage = 1;
@@ -561,9 +674,17 @@ function showPage(number) {
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function goTo(number) { showPage(number); }
-function nextPage() { showPage(currentPage + 1); }
-function previousPage() { showPage(currentPage - 1); }
+function goTo(number) {
+  showPage(number);
+}
+
+function nextPage() {
+  showPage(currentPage + 1);
+}
+
+function previousPage() {
+  showPage(currentPage - 1);
+}
 
 function pickWish(button, wish) {
   document.querySelectorAll('#page3 .choice').forEach(item => {
@@ -571,6 +692,7 @@ function pickWish(button, wish) {
   });
 
   button.classList.add('selected');
+
   document.getElementById('wishResult').textContent =
     'Your 2027 wish: ' + wish;
 }
@@ -597,13 +719,17 @@ let giftPicked = false;
 
 function revealGift(index) {
   if (giftPicked) return;
-  document.getElementById('giftResult').textContent = gifts[index];
+
+  document.getElementById('giftResult').textContent =
+    gifts[index];
+
   giftPicked = true;
 }
 
 function celebrate() {
   document.getElementById('celebrationMessage').textContent =
     '🎉 ✨ 🎊 May your year sparkle!';
+
   document.getElementById('finale').textContent = '🎇🎆✨';
 }
 
@@ -611,6 +737,7 @@ function updateCountdown() {
   const now = new Date();
   const target = new Date('2027-01-01T00:00:00+05:30');
   const difference = target - now;
+
   const display = document.getElementById('countdown');
 
   if (difference <= 0) {
