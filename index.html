@@ -4,287 +4,365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eee7fb">
-<title>A Little Surprise for Anushka ♡</title>
+<meta name="theme-color" content="#f1eaf7">
+<title>A Little Magic for Anushka ♡</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:#f1eaf7;
+color:#67566f;
+min-height:100vh;
 }
 
-body {
-    font-family: 'DM Sans', sans-serif;
-    background: #eee7fb;
-    color: #594b68;
-    min-height: 100vh;
+.background{
+min-height:100vh;
+padding:25px 16px 50px;
+background:
+radial-gradient(circle at 10% 10%,#fffaf7,transparent 35%),
+radial-gradient(circle at 90% 90%,#e4d9f0,transparent 40%),
+#f1eaf7;
 }
 
-.background {
-    min-height: 100vh;
-    background:
-    radial-gradient(circle at 15% 20%, #fff9f5, transparent 35%),
-    radial-gradient(circle at 85% 80%, #e4d8f4, transparent 40%),
-    #eee7fb;
-    padding: 25px;
+.container{
+max-width:650px;
+margin:auto;
+text-align:center;
 }
 
-.main {
-    max-width: 650px;
-    margin: auto;
-    text-align: center;
-    padding: 55px 15px;
+.page{display:none;animation:fade .6s ease}
+.page.active{display:block}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
 }
 
-h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(35px, 7vw, 52px);
-    font-weight: 500;
-    margin: 20px 0;
+h1,h2{
+font-family:'Playfair Display',serif;
+font-weight:500;
 }
 
-p {
-    font-size: 15px;
-    line-height: 1.9;
-    margin: 15px 0;
+h1{font-size:clamp(35px,8vw,52px);margin:20px 0}
+h2{font-size:30px;margin:15px 0}
+
+p{font-size:14px;line-height:1.9;margin:13px 0}
+
+.heart{font-size:35px;margin:15px}
+
+button{
+background:#b69ac9;
+color:white;
+border:0;
+border-radius:30px;
+padding:13px 25px;
+font-size:14px;
+font-family:inherit;
+cursor:pointer;
+margin:12px 5px;
+transition:.25s;
 }
 
-.heart {
-    font-size: 35px;
-    margin: 20px;
+button:hover{background:#9476aa;transform:translateY(-2px)}
+
+.card{
+background:rgba(255,255,255,.65);
+border:1px solid rgba(255,255,255,.8);
+border-radius:20px;
+padding:25px;
+margin:20px 0;
+box-shadow:0 8px 30px rgba(100,75,110,.06);
 }
 
-/* Spotify player: normal page content, centred */
-.spotify-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    margin: 25px auto;
+.countdown{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:9px;
+margin:22px 0;
 }
 
-.spotify-container iframe {
-    width: 280px;
-    max-width: 100%;
-    height: 80px;
-    border: none;
-    border-radius: 12px;
+.timebox{
+background:rgba(255,255,255,.75);
+padding:15px 4px;
+border-radius:15px;
 }
 
-button {
-    background: #b99bcf;
-    color: white;
-    border: none;
-    border-radius: 30px;
-    padding: 13px 28px;
-    font-family: inherit;
-    font-size: 14px;
-    cursor: pointer;
-    margin: 12px;
-    transition: 0.3s;
+.timebox strong{
+display:block;
+font-size:25px;
+font-weight:600;
 }
 
-button:hover {
-    background: #9877b2;
-    transform: translateY(-2px);
+.timebox span{font-size:10px;letter-spacing:1px}
+
+.spotify-container{
+display:flex;
+justify-content:center;
+align-items:center;
+width:100%;
+margin:22px auto;
 }
 
-.page {
-    display: none;
-    animation: appear 0.7s ease;
+.spotify-container iframe{
+width:280px;
+max-width:100%;
+height:80px;
+border:0;
+border-radius:12px;
 }
 
-.page.active {
-    display: block;
+.letter{
+text-align:left;
+line-height:2;
+font-size:14px;
+padding:25px;
+background:#fffafc;
+border-radius:18px;
+margin:20px 0;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.option{
+display:block;
+width:100%;
+background:#f7f0fa;
+color:#67566f;
+border:1px solid #e6d8ed;
 }
 
-.letter {
-    background: rgba(255,255,255,0.65);
-    border-radius: 20px;
-    padding: 30px;
-    margin-top: 25px;
-    text-align: left;
-    line-height: 2;
+.option:hover{background:#eadcf2}
+
+.result{
+min-height:25px;
+font-size:14px;
+font-weight:600;
+margin:15px;
 }
 
-footer {
-    font-size: 12px;
-    margin-top: 50px;
-    opacity: 0.7;
+.gift{
+font-size:48px;
+cursor:pointer;
+padding:15px;
+display:inline-block;
 }
 
+footer{font-size:11px;opacity:.7;margin-top:45px}
 </style>
 </head>
 
 <body>
-
 <div class="background">
-<div class="main">
+<div class="container">
 
-<!-- PAGE 1 -->
+<!-- PAGE 1: WELCOME AND COUNTDOWN -->
 <section class="page active" id="page1">
+<div class="heart">♡</div>
+<p>A little corner of happiness, made just for you</p>
+<h1>Hey, Anushka!</h1>
+<p>Before we step into another chapter, here's a little surprise.</p>
 
-    <div class="heart">♡</div>
-    <p>A little something made just for you</p>
+<div class="card">
+<p>COUNTING DOWN TO A NEW BEGINNING</p>
+<h2>2027 ✨</h2>
+<div class="countdown">
+<div class="timebox"><strong id="days">00</strong><span>DAYS</span></div>
+<div class="timebox"><strong id="hours">00</strong><span>HOURS</span></div>
+<div class="timebox"><strong id="minutes">00</strong><span>MINUTES</span></div>
+<div class="timebox"><strong id="seconds">00</strong><span>SECONDS</span></div>
+</div>
+<p id="countMessage">A new chapter is waiting...</p>
+</div>
 
-    <h1>Hey, Anushka!</h1>
+<!-- SMALL SPOTIFY PLAYER CENTRED BELOW COUNTDOWN -->
+<div class="spotify-container">
+<iframe
+src="https://open.spotify.com/embed/track/7F5oktn5YOsR9eR5YsFtqb?utm_source=generator"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+loading="lazy">
+</iframe>
+</div>
 
-    <p>
-        Before the year ends, I wanted to make
-        something a little different for you.
-    </p>
-
-    <!-- SPOTIFY IN THE MIDDLE -->
-    <div class="spotify-container">
-        <iframe
-            src="https://open.spotify.com/embed/track/7F5oktn5YOsR9eR5YsFtqb?utm_source=generator"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy">
-        </iframe>
-    </div>
-
-    <button onclick="nextPage(2)">
-        Begin the surprise ✨
-    </button>
-
+<p>Put on your little soundtrack and let's begin ♡</p>
+<button onclick="go(2)">Begin the surprise ✨</button>
 </section>
 
 <!-- PAGE 2 -->
 <section class="page" id="page2">
-
-    <div class="heart">🦷</div>
-    <h1>Your little world</h1>
-
-    <p>
-        Between studying, learning new things,
-        and becoming an amazing dentist someday,
-        I hope you remember to enjoy the little things too.
-    </p>
-
-    <p>
-        Even the smallest moments deserve a little celebration.
-    </p>
-
-    <button onclick="nextPage(3)">Continue ♡</button>
-
+<div class="heart">🌷</div>
+<h1>A little welcome</h1>
+<div class="card">
+<p>Dear Anushka,</p>
+<p>Some surprises don't need a special occasion. Sometimes, making an ordinary day a little special is enough.</p>
+<p>So here's a tiny digital world made with a little extra thought.</p>
+</div>
+<button onclick="go(3)">Explore your little world →</button>
 </section>
 
 <!-- PAGE 3 -->
 <section class="page" id="page3">
-
-    <div class="heart">🌷</div>
-    <h1>A tiny appreciation note</h1>
-
-    <p>
-        Some people make ordinary days feel a little
-        more special without even trying.
-    </p>
-
-    <p>
-        And sometimes, a simple reminder that someone
-        appreciates you is all you need.
-    </p>
-
-    <button onclick="nextPage(4)">One more thing...</button>
-
+<div class="heart">🦷</div>
+<h1>The future dentist!</h1>
+<div class="card">
+<p>Studying dentistry is no small adventure.</p>
+<p>Here's a tiny quiz for the future smile expert.</p>
+<h2>Which one is the hardest substance in the human body?</h2>
+<button class="option" onclick="quiz(false)">Dentin</button>
+<button class="option" onclick="quiz(true)">Tooth enamel</button>
+<button class="option" onclick="quiz(false)">Bone</button>
+<div class="result" id="quizResult"></div>
+</div>
+<button onclick="go(4)">Next surprise →</button>
 </section>
 
 <!-- PAGE 4 -->
 <section class="page" id="page4">
-
-    <div class="heart">💌</div>
-    <h1>A little letter</h1>
-
-    <div class="letter">
-        Dear Anushka,
-
-        <br><br>
-
-        As another year comes to an end, I hope the
-        coming year brings you countless reasons to smile.
-
-        <br><br>
-
-        I hope your dreams get closer, your efforts
-        turn into achievements, and your days are filled
-        with beautiful little surprises.
-
-        <br><br>
-
-        Keep learning, keep laughing, keep being curious,
-        and never forget to celebrate yourself.
-
-        <br><br>
-
-        You deserve a year full of happiness,
-        unexpected adventures and wonderful memories.
-
-        <br><br>
-
-        Happy New Year, Anushka! ♡
-    </div>
-
-    <button onclick="nextPage(5)">Final surprise 🎀</button>
-
+<div class="heart">💌</div>
+<h1>Little things matter</h1>
+<div class="card">
+<p>Tap each little card to discover a reminder.</p>
+<button class="option" onclick="reveal(0)">🌸 Remember to celebrate yourself</button>
+<button class="option" onclick="reveal(1)">☁️ Take breaks too</button>
+<button class="option" onclick="reveal(2)">✨ Keep believing in your dreams</button>
+<div class="result" id="revealResult"></div>
+</div>
+<button onclick="go(5)">Continue ♡</button>
 </section>
 
 <!-- PAGE 5 -->
 <section class="page" id="page5">
-
-    <div class="heart">✨</div>
-    <h1>Here's to 2027!</h1>
-
-    <p>
-        New beginnings, new memories,
-        new adventures and endless smiles.
-    </p>
-
-    <p>
-        May this year be your favourite chapter yet.
-    </p>
-
-    <h1>Happy New Year ♡</h1>
-
-    <p>Made with a little extra thought, just for you.</p>
-
-    <button onclick="nextPage(1)">Replay ↺</button>
-
+<div class="heart">🎁</div>
+<h1>A mystery gift</h1>
+<p>Three little boxes. One little surprise.</p>
+<div class="card">
+<div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+<span class="gift" onclick="gift(0)">🎁</span>
+<span class="gift" onclick="gift(1)">🎀</span>
+<span class="gift" onclick="gift(2)">💝</span>
+</div>
+<div class="result" id="giftResult">Choose a gift!</div>
+</div>
+<button onclick="go(6)">One last thing →</button>
 </section>
 
-<footer>
-    A little corner of happiness ♡
-</footer>
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+<div class="heart">🌙</div>
+<h1>A little letter</h1>
+<div class="letter">
+Dear Anushka,
 
+<br><br>
+
+As this year comes to an end, I hope the next one brings you more happiness than you could ever imagine.
+
+<br><br>
+
+I hope all those long study sessions, little struggles and countless efforts turn into beautiful achievements.
+
+<br><br>
+
+May you find reasons to laugh on ordinary days, courage when things get difficult, and happiness in the smallest moments.
+
+<br><br>
+
+Keep learning, keep growing and keep being your wonderful self.
+
+<br><br>
+
+And whenever life gets a little too serious, remember that you're allowed to pause, enjoy yourself and have a little fun.
+
+<br><br>
+
+Wishing you beautiful memories, exciting beginnings and endless reasons to smile.
+
+<br><br>
+
+Happy New Year, Anushka! ♡
+</div>
+<button onclick="go(7)">Final surprise ✨</button>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page" id="page7">
+<div class="heart">✨</div>
+<h1>And that's a wrap!</h1>
+<div class="card">
+<h2>Welcome, 2027!</h2>
+<p>365 new opportunities to make memories.</p>
+<p>More laughter. More adventures. More achievements.</p>
+<p>And hopefully, lots and lots of happiness.</p>
+<div class="heart">♡</div>
+<h2>Happy New Year, Anushka!</h2>
+<p>Made with a little extra thought, just for you.</p>
+</div>
+<button onclick="go(1)">Experience it again ↺</button>
+</section>
+
+<footer>A little magic, a little music, and a lot of good wishes ♡</footer>
 </div>
 </div>
 
 <script>
-function nextPage(number) {
+function go(number){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('page'+number).classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
 
-    document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
-    });
+function updateCountdown(){
+const target=new Date('January 1, 2027 00:00:00+05:30').getTime();
+const now=Date.now();
+let diff=target-now;
 
-    document.getElementById('page' + number).classList.add('active');
+if(diff<=0){
+document.getElementById('days').textContent='00';
+document.getElementById('hours').textContent='00';
+document.getElementById('minutes').textContent='00';
+document.getElementById('seconds').textContent='00';
+document.getElementById('countMessage').textContent='Happy New Year 2027! ♡';
+return;
+}
 
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
+const d=Math.floor(diff/86400000);
+const h=Math.floor((diff%86400000)/3600000);
+const m=Math.floor((diff%3600000)/60000);
+const s=Math.floor((diff%60000)/1000);
+
+document.getElementById('days').textContent=String(d).padStart(2,'0');
+document.getElementById('hours').textContent=String(h).padStart(2,'0');
+document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+function quiz(correct){
+document.getElementById('quizResult').textContent=
+correct?'Correct! Tooth enamel is the hardest substance. 🦷':'Not quite! The answer is tooth enamel. ♡';
+}
+
+const messages=[
+"You're allowed to be proud of how far you've come. 🌷",
+"Rest is part of the journey too. ☁️",
+"Keep going. Your dreams are worth the effort. ✨"
+];
+
+function reveal(i){
+document.getElementById('revealResult').textContent=messages[i];
+}
+
+const gifts=[
+"Your gift: a year full of beautiful surprises! 🎀",
+"Your gift: endless reasons to smile! 🌸",
+"Your gift: a fresh start and wonderful memories! 💝"
+];
+
+function gift(i){
+document.getElementById('giftResult').textContent=gifts[i];
 }
 </script>
 
