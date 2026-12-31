@@ -3,368 +3,357 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f1eaf7">
-<title>A Little Magic for Anushka ♡</title>
-
+<title>A Little Surprise for Anushka ♡</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
-
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
-font-family:'DM Sans',sans-serif;
-background:#f1eaf7;
-color:#67566f;
-min-height:100vh;
-}
-
-.background{
-min-height:100vh;
-padding:25px 16px 50px;
-background:
-radial-gradient(circle at 10% 10%,#fffaf7,transparent 35%),
-radial-gradient(circle at 90% 90%,#e4d9f0,transparent 40%),
-#f1eaf7;
-}
-
-.container{
-max-width:650px;
-margin:auto;
-text-align:center;
-}
-
-.page{display:none;animation:fade .6s ease}
+body{font-family:'DM Sans',sans-serif;background:#f1eaf7;color:#66566e;min-height:100vh}
+.background{min-height:100vh;padding:30px 16px 50px;background:radial-gradient(circle at 10% 10%,#fffaf7,transparent 35%),radial-gradient(circle at 90% 90%,#e4d9f0,transparent 40%),#f1eaf7}
+.container{max-width:650px;margin:auto;text-align:center}
+.page{display:none;animation:fade .5s ease}
 .page.active{display:block}
-
-@keyframes fade{
-from{opacity:0;transform:translateY(12px)}
-to{opacity:1;transform:translateY(0)}
-}
-
-h1,h2{
-font-family:'Playfair Display',serif;
-font-weight:500;
-}
-
-h1{font-size:clamp(35px,8vw,52px);margin:20px 0}
-h2{font-size:30px;margin:15px 0}
-
-p{font-size:14px;line-height:1.9;margin:13px 0}
-
-.heart{font-size:35px;margin:15px}
-
-button{
-background:#b69ac9;
-color:white;
-border:0;
-border-radius:30px;
-padding:13px 25px;
-font-size:14px;
-font-family:inherit;
-cursor:pointer;
-margin:12px 5px;
-transition:.25s;
-}
-
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(34px,8vw,50px);margin:18px 0}
+h2{font-size:27px;margin:12px 0}
+p{font-size:14px;line-height:1.9;margin:12px 0}
+.heart{font-size:35px;margin:16px}
+.card{background:#ffffffa8;border:1px solid #ffffff;border-radius:20px;padding:24px;margin:20px 0;box-shadow:0 8px 25px #8a71900d}
+button{background:#b69ac9;color:white;border:0;border-radius:30px;padding:12px 23px;font-family:inherit;font-size:14px;cursor:pointer;margin:7px;transition:.2s}
 button:hover{background:#9476aa;transform:translateY(-2px)}
-
-.card{
-background:rgba(255,255,255,.65);
-border:1px solid rgba(255,255,255,.8);
-border-radius:20px;
-padding:25px;
-margin:20px 0;
-box-shadow:0 8px 30px rgba(100,75,110,.06);
-}
-
-.countdown{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:9px;
-margin:22px 0;
-}
-
-.timebox{
-background:rgba(255,255,255,.75);
-padding:15px 4px;
-border-radius:15px;
-}
-
-.timebox strong{
-display:block;
-font-size:25px;
-font-weight:600;
-}
-
-.timebox span{font-size:10px;letter-spacing:1px}
-
-.spotify-container{
-display:flex;
-justify-content:center;
-align-items:center;
-width:100%;
-margin:22px auto;
-}
-
-.spotify-container iframe{
-width:280px;
-max-width:100%;
-height:80px;
-border:0;
-border-radius:12px;
-}
-
-.letter{
-text-align:left;
-line-height:2;
-font-size:14px;
-padding:25px;
-background:#fffafc;
-border-radius:18px;
-margin:20px 0;
-}
-
-.option{
-display:block;
-width:100%;
-background:#f7f0fa;
-color:#67566f;
-border:1px solid #e6d8ed;
-}
-
-.option:hover{background:#eadcf2}
-
-.result{
-min-height:25px;
-font-size:14px;
-font-weight:600;
-margin:15px;
-}
-
-.gift{
-font-size:48px;
-cursor:pointer;
-padding:15px;
-display:inline-block;
-}
-
-footer{font-size:11px;opacity:.7;margin-top:45px}
+.option{display:block;width:100%;background:#f7f0fa;color:#66566e;border:1px solid #e6d8ed}
+.option:hover{background:#eaddf1}
+.result{font-weight:600;margin:15px 0;min-height:22px;line-height:1.7}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.timebox{background:#fff;border-radius:13px;padding:13px 3px}
+.timebox strong{display:block;font-size:24px}
+.timebox span{font-size:9px;letter-spacing:1px}
+.spotify-container{display:flex;justify-content:center;margin:20px auto;width:100%}
+.spotify-container iframe{width:280px;max-width:100%;height:80px;border:0;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px auto;max-width:380px}
+.memory-card{height:65px;border-radius:12px;background:#cbb4d9;color:white;font-size:25px;padding:0;margin:0}
+.memory-card.open,.memory-card.matched{background:#fff;color:#80658e}
+.memory-card.matched{opacity:.6}
+.letter{text-align:left;line-height:2;padding:25px;background:#fffafc;border-radius:18px;margin:20px 0;font-size:14px}
+.progress{height:7px;background:#e9dcec;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#b69ac9;width:0;transition:.3s}
+footer{font-size:11px;opacity:.7;margin-top:40px}
 </style>
 </head>
-
 <body>
 <div class="background">
 <div class="container">
 
-<!-- PAGE 1: WELCOME AND COUNTDOWN -->
+<!-- WELCOME -->
 <section class="page active" id="page1">
 <div class="heart">♡</div>
 <p>A little corner of happiness, made just for you</p>
 <h1>Hey, Anushka!</h1>
-<p>Before we step into another chapter, here's a little surprise.</p>
-
+<p>I've made something special for you. Ready to explore?</p>
 <div class="card">
-<p>COUNTING DOWN TO A NEW BEGINNING</p>
-<h2>2027 ✨</h2>
+<p>COUNTING DOWN TO 2027</p>
+<h2>✨ A New Beginning ✨</h2>
 <div class="countdown">
 <div class="timebox"><strong id="days">00</strong><span>DAYS</span></div>
 <div class="timebox"><strong id="hours">00</strong><span>HOURS</span></div>
 <div class="timebox"><strong id="minutes">00</strong><span>MINUTES</span></div>
 <div class="timebox"><strong id="seconds">00</strong><span>SECONDS</span></div>
 </div>
-<p id="countMessage">A new chapter is waiting...</p>
+<p id="countMessage">Something lovely is waiting...</p>
 </div>
-
-<!-- SMALL SPOTIFY PLAYER CENTRED BELOW COUNTDOWN -->
 <div class="spotify-container">
-<iframe
-src="https://open.spotify.com/embed/track/7F5oktn5YOsR9eR5YsFtqb?utm_source=generator"
-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-loading="lazy">
-</iframe>
+<iframe src="https://open.spotify.com/embed/track/7F5oktn5YOsR9eR5YsFtqb?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 </div>
-
-<p>Put on your little soundtrack and let's begin ♡</p>
 <button onclick="go(2)">Begin the surprise ✨</button>
 </section>
 
-<!-- PAGE 2 -->
+<!-- INTRO -->
 <section class="page" id="page2">
 <div class="heart">🌷</div>
-<h1>A little welcome</h1>
+<h1>Your little world</h1>
 <div class="card">
-<p>Dear Anushka,</p>
-<p>Some surprises don't need a special occasion. Sometimes, making an ordinary day a little special is enough.</p>
-<p>So here's a tiny digital world made with a little extra thought.</p>
+<p>Welcome, Anushka!</p>
+<p>A little world filled with games, tiny surprises, silly questions and a letter waiting at the end.</p>
+<p>And yes, there's a little dentistry involved too. 🦷</p>
 </div>
-<button onclick="go(3)">Explore your little world →</button>
+<button onclick="go(3)">Let's play! →</button>
 </section>
 
-<!-- PAGE 3 -->
+<!-- DENTAL GAME -->
 <section class="page" id="page3">
 <div class="heart">🦷</div>
-<h1>The future dentist!</h1>
+<h1>Dental Detective</h1>
+<p>Let's see if the future dentist can solve this mystery!</p>
 <div class="card">
-<p>Studying dentistry is no small adventure.</p>
-<p>Here's a tiny quiz for the future smile expert.</p>
-<h2>Which one is the hardest substance in the human body?</h2>
-<button class="option" onclick="quiz(false)">Dentin</button>
-<button class="option" onclick="quiz(true)">Tooth enamel</button>
-<button class="option" onclick="quiz(false)">Bone</button>
-<div class="result" id="quizResult"></div>
+<h2 id="dentalQuestion">Question 1</h2>
+<p id="dentalDescription"></p>
+<div id="dentalOptions"></div>
+<div class="result" id="dentalResult"></div>
+<p id="dentalScore"></p>
+<button onclick="nextDental()" id="dentalNext" style="display:none">Next mystery →</button>
 </div>
-<button onclick="go(4)">Next surprise →</button>
+<button onclick="go(4)">Skip game →</button>
 </section>
 
-<!-- PAGE 4 -->
+<!-- MEMORY GAME -->
 <section class="page" id="page4">
-<div class="heart">💌</div>
-<h1>Little things matter</h1>
+<div class="heart">🧠</div>
+<h1>Memory Match</h1>
+<p>Find all four matching pairs. Let's test that memory!</p>
 <div class="card">
-<p>Tap each little card to discover a reminder.</p>
-<button class="option" onclick="reveal(0)">🌸 Remember to celebrate yourself</button>
-<button class="option" onclick="reveal(1)">☁️ Take breaks too</button>
-<button class="option" onclick="reveal(2)">✨ Keep believing in your dreams</button>
-<div class="result" id="revealResult"></div>
+<p>Moves: <strong id="moves">0</strong></p>
+<div class="grid" id="memoryGrid"></div>
+<div class="result" id="memoryResult">Find the matching pairs!</div>
+<button onclick="resetMemory()">Restart ↺</button>
 </div>
-<button onclick="go(5)">Continue ♡</button>
+<button onclick="go(5)">Next surprise →</button>
 </section>
 
-<!-- PAGE 5 -->
+<!-- QUIZ -->
 <section class="page" id="page5">
-<div class="heart">🎁</div>
-<h1>A mystery gift</h1>
-<p>Three little boxes. One little surprise.</p>
+<div class="heart">✨</div>
+<h1>How well do you know 2027?</h1>
 <div class="card">
-<div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
-<span class="gift" onclick="gift(0)">🎁</span>
-<span class="gift" onclick="gift(1)">🎀</span>
-<span class="gift" onclick="gift(2)">💝</span>
+<div class="progress"><div id="quizProgress"></div></div>
+<p id="quizNumber">Question 1 of 5</p>
+<h2 id="question"></h2>
+<div id="answers"></div>
+<div class="result" id="quizResult"></div>
+<button id="quizNext" onclick="nextQuiz()" style="display:none">Next question →</button>
 </div>
-<div class="result" id="giftResult">Choose a gift!</div>
-</div>
-<button onclick="go(6)">One last thing →</button>
+<button onclick="go(6)">Skip quiz →</button>
 </section>
 
-<!-- PAGE 6 -->
+<!-- WISH GAME -->
 <section class="page" id="page6">
-<div class="heart">🌙</div>
-<h1>A little letter</h1>
+<div class="heart">🎁</div>
+<h1>Choose your little gift</h1>
+<p>Three mystery gifts. Pick one!</p>
+<div class="card">
+<div style="display:flex;justify-content:center;gap:10px">
+<button style="font-size:34px;padding:15px" onclick="chooseGift(0)">🎁</button>
+<button style="font-size:34px;padding:15px" onclick="chooseGift(1)">🎀</button>
+<button style="font-size:34px;padding:15px" onclick="chooseGift(2)">💝</button>
+</div>
+<div class="result" id="giftResult">Your surprise is waiting...</div>
+<button onclick="resetGift()">Choose again ↺</button>
+</div>
+<button onclick="go(7)">Continue ♡</button>
+</section>
+
+<!-- SECRET MESSAGE -->
+<section class="page" id="page7">
+<div class="heart">🔐</div>
+<h1>A little secret</h1>
+<p>Unlock the hidden message by solving this riddle.</p>
+<div class="card">
+<h2>What has a face and two hands but no arms or legs?</h2>
+<button class="option" onclick="secret(false)">A doll</button>
+<button class="option" onclick="secret(true)">A clock</button>
+<button class="option" onclick="secret(false)">A photograph</button>
+<div class="result" id="secretResult"></div>
+<div id="secretReveal" style="display:none">
+<h2>You've unlocked it! ♡</h2>
+<p>Never underestimate how much happiness a little kindness can bring.</p>
+</div>
+</div>
+<button onclick="go(8)">Read your letter →</button>
+</section>
+
+<!-- LETTER -->
+<section class="page" id="page8">
+<div class="heart">💌</div>
+<h1>A letter for you</h1>
 <div class="letter">
 Dear Anushka,
 
 <br><br>
-
 As this year comes to an end, I hope the next one brings you more happiness than you could ever imagine.
 
 <br><br>
-
 I hope all those long study sessions, little struggles and countless efforts turn into beautiful achievements.
 
 <br><br>
-
 May you find reasons to laugh on ordinary days, courage when things get difficult, and happiness in the smallest moments.
 
 <br><br>
-
 Keep learning, keep growing and keep being your wonderful self.
 
 <br><br>
-
 And whenever life gets a little too serious, remember that you're allowed to pause, enjoy yourself and have a little fun.
 
 <br><br>
-
-Wishing you beautiful memories, exciting beginnings and endless reasons to smile.
+May 2027 bring new opportunities, lovely memories and countless reasons to smile.
 
 <br><br>
-
 Happy New Year, Anushka! ♡
 </div>
-<button onclick="go(7)">Final surprise ✨</button>
+<button onclick="go(9)">One final surprise ✨</button>
 </section>
 
-<!-- PAGE 7 -->
-<section class="page" id="page7">
-<div class="heart">✨</div>
-<h1>And that's a wrap!</h1>
+<!-- FINAL -->
+<section class="page" id="page9">
+<div class="heart">🌙</div>
+<h1>Here's to you!</h1>
 <div class="card">
-<h2>Welcome, 2027!</h2>
-<p>365 new opportunities to make memories.</p>
-<p>More laughter. More adventures. More achievements.</p>
-<p>And hopefully, lots and lots of happiness.</p>
+<h2>Happy New Year 2027!</h2>
+<p>More laughter.</p>
+<p>More adventures.</p>
+<p>More achievements.</p>
+<p>And endless happiness.</p>
 <div class="heart">♡</div>
-<h2>Happy New Year, Anushka!</h2>
+<h2>Have the loveliest year, Anushka.</h2>
 <p>Made with a little extra thought, just for you.</p>
 </div>
-<button onclick="go(1)">Experience it again ↺</button>
+<button onclick="go(1)">Replay everything ↺</button>
 </section>
 
-<footer>A little magic, a little music, and a lot of good wishes ♡</footer>
+<footer>A little music, a little magic, and lots of good wishes ♡</footer>
 </div>
 </div>
 
 <script>
-function go(number){
+// PAGE NAVIGATION
+function go(n){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById('page'+number).classList.add('active');
+document.getElementById('page'+n).classList.add('active');
 window.scrollTo({top:0,behavior:'smooth'});
 }
 
+// COUNTDOWN
 function updateCountdown(){
-const target=new Date('January 1, 2027 00:00:00+05:30').getTime();
-const now=Date.now();
-let diff=target-now;
-
+const target=new Date('2027-01-01T00:00:00+05:30').getTime();
+let diff=target-Date.now();
 if(diff<=0){
-document.getElementById('days').textContent='00';
-document.getElementById('hours').textContent='00';
-document.getElementById('minutes').textContent='00';
-document.getElementById('seconds').textContent='00';
+['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');
 document.getElementById('countMessage').textContent='Happy New Year 2027! ♡';
 return;
 }
-
-const d=Math.floor(diff/86400000);
-const h=Math.floor((diff%86400000)/3600000);
-const m=Math.floor((diff%3600000)/60000);
-const s=Math.floor((diff%60000)/1000);
-
-document.getElementById('days').textContent=String(d).padStart(2,'0');
-document.getElementById('hours').textContent=String(h).padStart(2,'0');
-document.getElementById('minutes').textContent=String(m).padStart(2,'0');
-document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+document.getElementById('days').textContent=Math.floor(diff/86400000);
+document.getElementById('hours').textContent=Math.floor(diff%86400000/3600000);
+document.getElementById('minutes').textContent=Math.floor(diff%3600000/60000);
+document.getElementById('seconds').textContent=Math.floor(diff%60000/1000);
 }
-
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-function quiz(correct){
-document.getElementById('quizResult').textContent=
-correct?'Correct! Tooth enamel is the hardest substance. 🦷':'Not quite! The answer is tooth enamel. ♡';
-}
-
-const messages=[
-"You're allowed to be proud of how far you've come. 🌷",
-"Rest is part of the journey too. ☁️",
-"Keep going. Your dreams are worth the effort. ✨"
+// DENTAL DETECTIVE
+const dental=[
+{q:'Which is the hardest substance in the human body?',d:'A little science to start with!',a:['Dentin','Tooth enamel','Bone'],c:1,why:'Correct! Tooth enamel is the hardest substance in the human body.'},
+{q:'Which part of the tooth contains nerves and blood vessels?',d:'Think about the living centre of a tooth.',a:['Enamel','Pulp','Crown'],c:1,why:'Exactly! The pulp contains nerves and blood vessels.'},
+{q:'Which vitamin is important for healthy gums?',d:'A little nutrition knowledge!',a:['Vitamin C','Vitamin D only','Vitamin B12 only'],c:0,why:'Correct! Vitamin C supports healthy gums.'},
+{q:'What is the outer layer of a tooth called?',d:'The protective outer covering.',a:['Pulp','Dentin','Enamel'],c:2,why:'Yes! Enamel is the outer protective layer.'}
 ];
-
-function reveal(i){
-document.getElementById('revealResult').textContent=messages[i];
+let dentalIndex=0,dentalPoints=0;
+function showDental(){
+let q=dental[dentalIndex];
+document.getElementById('dentalQuestion').textContent='Mystery '+(dentalIndex+1);
+document.getElementById('dentalDescription').textContent=q.d+' '+q.q;
+document.getElementById('dentalOptions').innerHTML=q.a.map((a,i)=>`<button class="option" onclick="answerDental(${i})">${a}</button>`).join('');
+document.getElementById('dentalResult').textContent='';
+document.getElementById('dentalNext').style.display='none';
+document.getElementById('dentalScore').textContent='Score: '+dentalPoints+'/'+dental.length;
 }
+function answerDental(i){
+let q=dental[dentalIndex];
+document.getElementById('dentalResult').textContent=i===q.c?q.why:'Not quite! '+q.why;
+if(i===q.c)dentalPoints++;
+document.querySelectorAll('#dentalOptions button').forEach(b=>b.disabled=true);
+document.getElementById('dentalNext').style.display='inline-block';
+document.getElementById('dentalNext').textContent=dentalIndex===dental.length-1?'See result':'Next mystery →';
+}
+function nextDental(){
+if(dentalIndex===dental.length-1){
+document.getElementById('dentalQuestion').textContent='Detective complete! 🏆';
+document.getElementById('dentalDescription').textContent='Your final score: '+dentalPoints+' out of '+dental.length;
+document.getElementById('dentalOptions').innerHTML='';
+document.getElementById('dentalResult').textContent='Keep shining, future dentist!';
+document.getElementById('dentalNext').style.display='none';
+return;
+}
+dentalIndex++;showDental();
+}
+showDental();
 
-const gifts=[
-"Your gift: a year full of beautiful surprises! 🎀",
-"Your gift: endless reasons to smile! 🌸",
-"Your gift: a fresh start and wonderful memories! 💝"
+// MEMORY MATCH
+let symbols=['🌸','🦷','💜','⭐','🌸','🦷','💜','⭐'];
+let first=null,lock=false,moves=0,matches=0;
+function resetMemory(){
+let arr=[...symbols].sort(()=>Math.random()-.5);
+first=null;lock=false;moves=0;matches=0;
+document.getElementById('moves').textContent=0;
+document.getElementById('memoryResult').textContent='Find the matching pairs!';
+document.getElementById('memoryGrid').innerHTML=arr.map((s,i)=>`<button class="memory-card" data-symbol="${s}" onclick="flip(this)">${i+1}</button>`).join('');
+}
+function flip(el){
+if(lock||el.classList.contains('open')||el.classList.contains('matched'))return;
+el.textContent=el.dataset.symbol;
+el.classList.add('open');
+if(!first){first=el;return;}
+moves++;
+document.getElementById('moves').textContent=moves;
+if(first.dataset.symbol===el.dataset.symbol){
+first.classList.add('matched');el.classList.add('matched');
+first=null;matches++;
+if(matches===4)document.getElementById('memoryResult').textContent='Amazing! You matched them all in '+moves+' moves! 🎉';
+}else{
+lock=true;
+let old=first;first=null;
+setTimeout(()=>{old.textContent='♡';el.textContent='♡';old.classList.remove('open');el.classList.remove('open');lock=false;},750);
+}
+}
+resetMemory();
+
+// NEW YEAR QUIZ
+const questions=[
+{q:'How many months are there in a year?',a:['10','12','14'],c:1},
+{q:'Which month begins the new year?',a:['December','January','February'],c:1},
+{q:'How many days are there in a normal year?',a:['365','366','360'],c:0},
+{q:'What do we traditionally count down to on New Year’s Eve?',a:['Midnight','Sunrise','Lunch'],c:0},
+{q:'What is a lovely way to start a new year?',a:['Making memories','Avoiding fun','Never trying anything'],c:0}
 ];
+let qi=0,qscore=0;
+function showQuiz(){
+let q=questions[qi];
+document.getElementById('quizNumber').textContent='Question '+(qi+1)+' of 5';
+document.getElementById('question').textContent=q.q;
+document.getElementById('quizProgress').style.width=(qi/5*100)+'%';
+document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="option" onclick="answerQuiz(${i})">${a}</button>`).join('');
+document.getElementById('quizResult').textContent='';
+document.getElementById('quizNext').style.display='none';
+}
+function answerQuiz(i){
+let q=questions[qi];
+if(i===q.c){qscore++;document.getElementById('quizResult').textContent='Correct! Great job! ✨';}
+else document.getElementById('quizResult').textContent='Good try! The answer is '+q.a[q.c]+'.';
+document.querySelectorAll('#answers button').forEach(b=>b.disabled=true);
+document.getElementById('quizNext').style.display='inline-block';
+document.getElementById('quizNext').textContent=qi===4?'See my score':'Next question →';
+}
+function nextQuiz(){
+if(qi===4){
+document.getElementById('question').textContent='Your score: '+qscore+'/5';
+document.getElementById('answers').innerHTML='';
+document.getElementById('quizResult').textContent='Thanks for playing! 💜';
+document.getElementById('quizNext').style.display='none';
+return;
+}
+qi++;showQuiz();
+}
+showQuiz();
 
-function gift(i){
-document.getElementById('giftResult').textContent=gifts[i];
+// GIFT GAME
+const gifts=['A year full of beautiful surprises! 🌸','Endless reasons to smile! 🎀','A fresh start and wonderful memories! 💝'];
+function chooseGift(i){document.getElementById('giftResult').textContent=gifts[i];}
+function resetGift(){document.getElementById('giftResult').textContent='Your surprise is waiting...';}
+
+// SECRET RIDDLE
+function secret(correct){
+document.getElementById('secretResult').textContent=correct?'Correct! You unlocked the secret! 🔓':'Not quite! Try again.';
+if(correct)document.getElementById('secretReveal').style.display='block';
 }
 </script>
-
 </body>
 </html>
